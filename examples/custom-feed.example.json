@@ -1,0 +1,26 @@
+[
+  {
+    "platform": "stubhub",
+    "eventId": "stubhub-12345",
+    "title": "Boston Celtics vs Brooklyn Nets",
+    "startsAtIso": "2026-02-27T00:30:00Z",
+    "url": "https://www.stubhub.com/...",
+    "minPrice": 79,
+    "currency": "USD",
+    "venue": "TD Garden",
+    "feesIncluded": false,
+    "listingCount": 412
+  },
+  {
+    "platform": "tickpick",
+    "eventId": "tickpick-999",
+    "title": "Boston Celtics vs Brooklyn Nets",
+    "startsAtIso": "2026-02-27T00:30:00Z",
+    "url": "https://www.tickpick.com/...",
+    "minPrice": 73,
+    "currency": "USD",
+    "venue": "TD Garden",
+    "feesIncluded": true,
+    "listingCount": 218
+  }
+]

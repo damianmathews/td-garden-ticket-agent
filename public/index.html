@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TD Garden Pulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg-1: #071227;
+        --bg-2: #0a1b36;
+        --panel: rgba(8, 22, 44, 0.9);
+        --line: rgba(148, 163, 184, 0.2);
+        --text: #e2e8f0;
+        --muted: #8fa3c2;
+        --mint: #2dd4bf;
+        --cyan: #38bdf8;
+        --amber: #f59e0b;
+        --rose: #fb7185;
+        --ok: #34d399;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: Manrope, sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 8% 12%, rgba(45, 212, 191, 0.14), transparent 34%),
+          radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.16), transparent 34%),
+          linear-gradient(145deg, var(--bg-1), var(--bg-2));
+      }
+
+      main {
+        max-width: 1280px;
+        margin: 20px auto 40px;
+        padding: 0 14px;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--panel);
+        box-shadow: 0 24px 50px rgba(2, 6, 23, 0.28);
+      }
+
+      .hero {
+        padding: 18px;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: Sora, sans-serif;
+        font-size: clamp(30px, 4vw, 54px);
+        letter-spacing: -0.02em;
+      }
+
+      .sub {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: clamp(16px, 2vw, 24px);
+      }
+
+      .toolbar {
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      button {
+        border: none;
+        border-radius: 11px;
+        padding: 10px 14px;
+        font-weight: 800;
+        cursor: pointer;
+        font-family: Manrope, sans-serif;
+        letter-spacing: 0.01em;
+      }
+
+      .primary {
+        background: linear-gradient(90deg, var(--mint), #2ee8a7);
+        color: #05211b;
+      }
+
+      .ghost {
+        background: rgba(51, 65, 85, 0.42);
+        color: var(--text);
+        border: 1px solid var(--line);
+      }
+
+      .pill {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--muted);
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+
+      .pill.good {
+        border-color: rgba(52, 211, 153, 0.45);
+        color: #a7f3d0;
+      }
+
+      .pill.warn {
+        border-color: rgba(245, 158, 11, 0.45);
+        color: #fde68a;
+      }
+
+      .status {
+        margin-top: 12px;
+        color: #a7f3d0;
+        font-size: 16px;
+      }
+
+      .status.error { color: #fecaca; }
+
+      .blockers {
+        margin-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .metrics {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .metric {
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(10, 23, 46, 0.84);
+      }
+
+      .metric .k {
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: 12px;
+      }
+
+      .metric .v {
+        margin-top: 8px;
+        font-size: 34px;
+        font-weight: 800;
+      }
+
+      .section {
+        margin-top: 12px;
+        padding: 14px;
+      }
+
+      .section h2 {
+        margin: 0;
+        font-family: Sora, sans-serif;
+        font-size: clamp(24px, 2.5vw, 36px);
+      }
+
+      .section-sub {
+        margin: 6px 0 12px;
+        color: var(--muted);
+      }
+
+      details {
+        margin-top: 10px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px;
+        background: rgba(10, 24, 47, 0.55);
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 800;
+        font-size: 15px;
+      }
+
+      .controls {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      label {
+        display: grid;
+        gap: 4px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .label-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .info {
+        width: 16px;
+        height: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        cursor: help;
+        font-size: 11px;
+      }
+
+      input, select {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(8, 19, 39, 0.9);
+        color: var(--text);
+        padding: 8px;
+      }
+
+      .save-row {
+        margin-top: 10px;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th, td {
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        padding: 10px 8px;
+      }
+
+      th {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .table-row {
+        cursor: pointer;
+      }
+
+      .table-row:hover {
+        background: rgba(30, 41, 59, 0.4);
+      }
+
+      .event-link {
+        color: #93c5fd;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      a {
+        color: #93c5fd;
+        text-decoration: none;
+      }
+
+      .action-chip {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 3px 10px;
+        border: 1px solid var(--line);
+        font-size: 12px;
+      }
+
+      .action-walk {
+        color: #bbf7d0;
+        border-color: rgba(52, 211, 153, 0.5);
+      }
+
+      .action-watch {
+        color: #fde68a;
+        border-color: rgba(245, 158, 11, 0.55);
+      }
+
+      .action-wait {
+        color: #fecaca;
+        border-color: rgba(251, 113, 133, 0.5);
+      }
+
+      .grid-two {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .list-item {
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: rgba(9, 22, 45, 0.75);
+        margin-bottom: 8px;
+        cursor: pointer;
+      }
+
+      .list-item:hover {
+        background: rgba(17, 32, 57, 0.78);
+      }
+
+      .list-title {
+        font-weight: 700;
+      }
+
+      .list-meta {
+        color: var(--muted);
+        margin-top: 4px;
+        font-size: 13px;
+      }
+
+      .danger {
+        color: #fda4af;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(2, 8, 23, 0.8);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal.open { display: flex; }
+
+      .modal-card {
+        width: min(980px, 100%);
+        max-height: 92vh;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: linear-gradient(165deg, rgba(7, 20, 39, 0.98), rgba(6, 17, 32, 0.98));
+        padding: 16px;
+      }
+
+      .modal-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .modal h3 {
+        margin: 0;
+        font-family: Sora, sans-serif;
+        font-size: clamp(24px, 2.3vw, 34px);
+      }
+
+      .close-btn {
+        background: rgba(51, 65, 85, 0.42);
+        color: var(--text);
+        border: 1px solid var(--line);
+      }
+
+      .modal-badges {
+        margin-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .modal-note {
+        margin: 10px 0 0;
+        color: var(--muted);
+      }
+
+      .platform-table {
+        margin-top: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .platform-table table { margin: 0; }
+
+      .price-good {
+        color: #a7f3d0;
+        font-weight: 700;
+      }
+
+      .link-btn {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(15, 28, 52, 0.7);
+        color: #93c5fd;
+      }
+
+      @media (max-width: 1100px) {
+        .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 780px) {
+        .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-two { grid-template-columns: 1fr; }
+        .controls { grid-template-columns: 1fr 1fr; }
+      }
+
+      @media (max-width: 540px) {
+        .controls { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="panel hero">
+        <h1>TD Garden Pulse</h1>
+        <p class="sub">One screen for cheapest tickets across Ticketmaster, SeatGeek, StubHub, TickPick, and Vivid Seats.</p>
+
+        <div class="toolbar">
+          <button class="primary" id="runBtn">Run Scan</button>
+          <button class="ghost" id="refreshBtn">Refresh</button>
+          <span class="pill" id="pillLast">Last run: --</span>
+          <span class="pill" id="pillFetched">Fetched: --</span>
+          <span class="pill" id="pillCoverage">Coverage: --</span>
+          <span class="pill" id="pillClock">Boston: --</span>
+        </div>
+
+        <div id="status" class="status">Ready.</div>
+        <div id="blockers" class="blockers"></div>
+
+        <details>
+          <summary>Advanced Price Rules</summary>
+          <div class="controls">
+            <label>
+              <span class="label-row">Preset <span class="info" title="Preset bundles your thresholds. Balanced is safest to start.">i</span></span>
+              <select id="preset"></select>
+            </label>
+            <label>
+              <span class="label-row">Target All-In <span class="info" title="Your preferred max checkout price after fees.">i</span></span>
+              <input id="targetAllInPrice" type="number" min="1" />
+            </label>
+            <label>
+              <span class="label-row">Cheap Price <span class="info" title="Any all-in price at or below this gets cheap-price priority.">i</span></span>
+              <input id="absoluteCheapThreshold" type="number" min="1" />
+            </label>
+            <label>
+              <span class="label-row">Dip Percent <span class="info" title="Minimum percent drop from baseline before dip logic triggers.">i</span></span>
+              <input id="dropPercentThreshold" type="number" min="1" />
+            </label>
+            <label>
+              <span class="label-row">Dip Dollars <span class="info" title="Minimum dollar drop needed in addition to dip percent.">i</span></span>
+              <input id="dropAbsoluteThreshold" type="number" min="1" />
+            </label>
+          </div>
+          <div class="save-row">
+            <button class="ghost" id="saveStrategy">Save Rules</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="metrics">
+        <article class="metric"><div class="k">Market Events</div><div id="mEvents" class="v">0</div></article>
+        <article class="metric"><div class="k">With Prices</div><div id="mPriced" class="v">0</div></article>
+        <article class="metric"><div class="k">Live Window</div><div id="mLive" class="v">0</div></article>
+        <article class="metric"><div class="k">Today</div><div id="mToday" class="v">0</div></article>
+        <article class="metric"><div class="k">Alerts</div><div id="mAlerts" class="v">0</div></article>
+      </section>
+
+      <section class="section panel">
+        <h2>Best Deals Right Now</h2>
+        <p class="section-sub">Click any row to open full platform comparison.</p>
+        <table>
+          <thead>
+            <tr><th>Start</th><th>Event</th><th>Best All-In</th><th>Action</th><th>Score</th><th>Platforms</th></tr>
+          </thead>
+          <tbody id="actionRows"></tbody>
+        </table>
+      </section>
+
+      <section class="grid-two">
+        <article class="section panel">
+          <h2>Today</h2>
+          <p class="section-sub">Events happening today in Boston time.</p>
+          <ul id="todayList" class="list"></ul>
+        </article>
+
+        <article class="section panel">
+          <h2>Upcoming</h2>
+          <p class="section-sub">Nearest upcoming events from current feed.</p>
+          <ul id="upcomingList" class="list"></ul>
+        </article>
+      </section>
+
+      <section class="section panel">
+        <h2>Recent Alerts</h2>
+        <table>
+          <thead><tr><th>When</th><th>Event</th><th>Type</th><th>Price</th></tr></thead>
+          <tbody id="alertRows"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <div id="eventModal" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-top">
+          <div>
+            <h3 id="modalTitle">Event</h3>
+            <p class="modal-note" id="modalMeta">--</p>
+            <div class="modal-badges" id="modalBadges"></div>
+          </div>
+          <div class="modal-actions">
+            <button id="modalRefresh" class="ghost">Refresh Prices</button>
+            <button id="modalClose" class="close-btn">Close</button>
+          </div>
+        </div>
+
+        <p id="modalReason" class="modal-note"></p>
+
+        <div class="platform-table">
+          <table>
+            <thead>
+              <tr><th>Platform</th><th>Base</th><th>All-In</th><th>Status</th><th>Open</th></tr>
+            </thead>
+            <tbody id="modalPlatformRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const appState = { dashboard: null, actionIndex: new Map(), comparisonIndex: new Map(), activeModalId: null };
+      const PLATFORMS = [
+        { key: 'ticketmaster', label: 'Ticketmaster', domain: 'ticketmaster.com' },
+        { key: 'seatgeek', label: 'SeatGeek', domain: 'seatgeek.com' },
+        { key: 'stubhub', label: 'StubHub', domain: 'stubhub.com' },
+        { key: 'tickpick', label: 'TickPick', domain: 'tickpick.com' },
+        { key: 'vividseats', label: 'Vivid Seats', domain: 'vividseats.com' }
+      ];
+
+      function money(value) {
+        if (value === null || value === undefined || Number.isNaN(Number(value))) return 'No price';
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(Number(value));
+      }
+
+      function dt(iso) {
+        if (!iso) return '--';
+        return new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'
+        }).format(new Date(iso));
+      }
+
+      function actionLabel(value) {
+        const map = {
+          WALK_NOW: 'Walk Now',
+          WATCH_CLOSELY: 'Watch Closely',
+          PLAN_ENTRY: 'Plan Entry',
+          MONITOR: 'Keep Watching',
+          WAIT: 'Wait'
+        };
+        return map[value] || value || 'Wait';
+      }
+
+      function actionClass(value) {
+        if (value === 'WALK_NOW') return 'action-chip action-walk';
+        if (value === 'WATCH_CLOSELY' || value === 'PLAN_ENTRY' || value === 'MONITOR') return 'action-chip action-watch';
+        return 'action-chip action-wait';
+      }
+
+      function setStatus(text, isError = false) {
+        const el = document.getElementById('status');
+        el.textContent = text;
+        el.className = `status ${isError ? 'error' : ''}`.trim();
+      }
+
+      function emptyRow(cols, text) {
+        return `<tr><td colspan="${cols}" class="danger">${text}</td></tr>`;
+      }
+
+      function platformSearchUrl(title, startsAtIso, platform) {
+        const d = new Date(startsAtIso || Date.now());
+        const monthDay = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' }).format(d);
+        const year = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric' }).format(d);
+        const domain = (PLATFORMS.find((p) => p.key === platform) || {}).domain || '';
+        const q = `${title} TD Garden ${monthDay} ${year} tickets ${domain ? `site:${domain}` : ''}`.trim();
+        return `https://duckduckgo.com/?q=${encodeURIComponent(q)}`;
+      }
+
+      function bestEntryForPlatform(event, platform) {
+        const entries = Array.isArray(event.entries) ? event.entries : [];
+        return entries
+          .filter((entry) => entry.platform === platform)
+          .sort((a, b) => {
+            const pa = typeof a.allInPrice === 'number' ? a.allInPrice : Number.POSITIVE_INFINITY;
+            const pb = typeof b.allInPrice === 'number' ? b.allInPrice : Number.POSITIVE_INFINITY;
+            return pa - pb;
+          })[0] || null;
+      }
+
+      function normalizePlatformOffers(row) {
+        const existing = Array.isArray(row?.platformOffers) ? row.platformOffers : [];
+        const byPlatform = new Map(existing.map((offer) => [String(offer.platform || '').toLowerCase(), offer]));
+
+        return PLATFORMS.map((platform) => {
+          const hit = byPlatform.get(platform.key);
+          if (hit) {
+            return {
+              platform: platform.key,
+              label: hit.label || platform.label,
+              link: hit.link || platformSearchUrl(row.title, row.startsAtIso, platform.key),
+              allInPrice: hit.allInPrice ?? null,
+              rawPrice: hit.rawPrice ?? null,
+              hasPrice: typeof hit.allInPrice === 'number',
+              available: Boolean(hit.link || hit.allInPrice || hit.rawPrice)
+            };
+          }
+
+          return {
+            platform: platform.key,
+            label: platform.label,
+            link: platformSearchUrl(row.title, row.startsAtIso, platform.key),
+            allInPrice: null,
+            rawPrice: null,
+            hasPrice: false,
+            available: true
+          };
+        });
+      }
+
+      function hydrateOffersFromComparison(row) {
+        const offers = normalizePlatformOffers(row);
+        const comparison = appState.comparisonIndex.get(row.id);
+        const byPlatform = comparison?.byPlatform || {};
+
+        return offers.map((offer) => {
+          if (typeof offer.allInPrice === 'number') return offer;
+          const fallback = byPlatform[offer.platform];
+          if (typeof fallback !== 'number') return offer;
+          return {
+            ...offer,
+            allInPrice: fallback,
+            hasPrice: true,
+            available: true,
+            fromComparison: true
+          };
+        });
+      }
+
+      function toActionRow(event) {
+        const offers = PLATFORMS.map((platform) => {
+          const entry = bestEntryForPlatform(event, platform.key);
+          return {
+            platform: platform.key,
+            label: platform.label,
+            link: entry?.url || platformSearchUrl(event.title, event.startsAtIso, platform.key),
+            allInPrice: entry?.allInPrice ?? null,
+            rawPrice: entry?.rawPrice ?? null,
+            hasPrice: typeof entry?.allInPrice === 'number',
+            available: Boolean(entry?.url || entry?.allInPrice)
+          };
+        });
+
+        return {
+          id: event.id,
+          startsAtIso: event.startsAtIso,
+          title: event.title,
+          recommendation: event.recommendation,
+          actionLabel: actionLabel(event.recommendation),
+          score: event.score,
+          confidence: event.confidence,
+          reason: event.recommendationReason || '',
+          bestAllIn: event.prices?.minAllIn ?? null,
+          platformCount: Array.isArray(event.platformsPresent) ? event.platformsPresent.length : 0,
+          platformsPresent: event.platformsPresent || [],
+          bestLink: event.bestEntry?.url || '',
+          spreadAllIn: event.prices?.spreadAbsolute ?? null,
+          platformOffers: offers
+        };
+      }
+
+      function mergeActionRows(data) {
+        appState.actionIndex.clear();
+        const base = Array.isArray(data.actionBoard) ? data.actionBoard : [];
+        for (const row of base) {
+          const next = {
+            ...row,
+            actionLabel: row.actionLabel || actionLabel(row.recommendation),
+            platformOffers: normalizePlatformOffers(row)
+          };
+          next.platformOffers = hydrateOffersFromComparison(next);
+          appState.actionIndex.set(row.id, next);
+        }
+
+        const fills = [...(data.todayEvents || []), ...(data.upcomingEvents || []), ...(data.liveWindowEvents || [])];
+        for (const event of fills) {
+          if (!event?.id || appState.actionIndex.has(event.id)) continue;
+          const next = toActionRow(event);
+          next.platformOffers = hydrateOffersFromComparison(next);
+          appState.actionIndex.set(event.id, next);
+        }
+      }
+
+      function renderActionRows(data) {
+        const root = document.getElementById('actionRows');
+        const rows = Array.from(appState.actionIndex.values()).sort((a, b) => {
+          if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
+          return new Date(a.startsAtIso).getTime() - new Date(b.startsAtIso).getTime();
+        }).slice(0, 40);
+
+        if (!rows.length) {
+          root.innerHTML = emptyRow(6, 'No market rows yet. Run scan again.');
+          return;
+        }
+
+        root.innerHTML = rows.map((row) => {
+          const offers = hydrateOffersFromComparison(row);
+          const pricedPlatforms = offers.filter((offer) => typeof offer.allInPrice === 'number').length;
+          const totalPlatforms = offers.length;
+          return `
+            <tr class="table-row" data-open-event="${row.id}">
+              <td>${dt(row.startsAtIso)}</td>
+              <td>${row.title}</td>
+              <td>${money(row.bestAllIn)}</td>
+              <td><span class="${actionClass(row.recommendation)}">${row.actionLabel || actionLabel(row.recommendation)}</span></td>
+              <td>${row.score ?? '--'}</td>
+              <td>${pricedPlatforms}/${totalPlatforms} priced</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderEventList(id, events, fallback) {
+        const root = document.getElementById(id);
+        if (!events.length) {
+          root.innerHTML = `<li class="danger">${fallback}</li>`;
+          return;
+        }
+
+        root.innerHTML = events.map((event) => {
+          const row = appState.actionIndex.get(event.id) || toActionRow(event);
+          row.platformOffers = hydrateOffersFromComparison(row);
+          appState.actionIndex.set(row.id, row);
+          return `
+            <li class="list-item" data-open-event="${row.id}">
+              <div class="list-title">${row.title}</div>
+              <div class="list-meta">${dt(row.startsAtIso)} | Best ${money(row.bestAllIn)} | ${row.platformOffers.filter((x) => typeof x.allInPrice === 'number').length}/${row.platformOffers.length} priced</div>
+            </li>
+          `;
+        }).join('');
+      }
+
+      function renderAlerts(data) {
+        const root = document.getElementById('alertRows');
+        const alerts = data.recentAlerts || [];
+        if (!alerts.length) {
+          root.innerHTML = emptyRow(4, 'No alerts yet.');
+          return;
+        }
+
+        root.innerHTML = alerts.slice(0, 30).map((alert) => {
+          const title = alert.url ? `<a href="${alert.url}" target="_blank" rel="noreferrer">${alert.title}</a>` : alert.title;
+          return `<tr><td>${dt(alert.when)}</td><td>${title}</td><td>${alert.type || '-'}</td><td>${money(alert.minPrice)}</td></tr>`;
+        }).join('');
+      }
+
+      function fillSettings(strategy) {
+        if (!strategy) return;
+        const presets = Object.values(strategy.presets || {});
+        document.getElementById('preset').innerHTML = presets.map((preset) => `<option value="${preset.id}">${preset.label}</option>`).join('');
+        document.getElementById('preset').value = strategy.preset || strategy.active?.id || 'balanced';
+
+        const active = strategy.active || {};
+        document.getElementById('targetAllInPrice').value = active.targetAllInPrice ?? '';
+        document.getElementById('absoluteCheapThreshold').value = active.absoluteCheapThreshold ?? '';
+        document.getElementById('dropPercentThreshold').value = active.dropPercentThreshold ?? '';
+        document.getElementById('dropAbsoluteThreshold').value = active.dropAbsoluteThreshold ?? '';
+      }
+
+      function renderEventModal(row) {
+        document.getElementById('modalTitle').textContent = row.title;
+        document.getElementById('modalMeta').textContent = `${dt(row.startsAtIso)} | Best all-in ${money(row.bestAllIn)} | Spread ${row.spreadAllIn === null || row.spreadAllIn === undefined ? '--' : money(row.spreadAllIn)}`;
+        document.getElementById('modalReason').textContent = row.reason || 'No extra pricing note for this event yet.';
+
+        document.getElementById('modalBadges').innerHTML = `
+          <span class="${actionClass(row.recommendation)}">${row.actionLabel || actionLabel(row.recommendation)}</span>
+          <span class="action-chip">Score ${row.score ?? '--'}</span>
+          <span class="action-chip">Confidence ${row.confidence ?? '--'}%</span>
+        `;
+
+        const offers = Array.isArray(row.platformOffers) ? row.platformOffers : [];
+        const priced = offers.filter((offer) => typeof offer.allInPrice === 'number').map((offer) => offer.allInPrice);
+        const cheapest = priced.length ? Math.min(...priced) : null;
+
+        document.getElementById('modalPlatformRows').innerHTML = offers.map((offer) => {
+          const allInClass = typeof offer.allInPrice === 'number' && cheapest !== null && offer.allInPrice === cheapest
+            ? 'price-good'
+            : '';
+          const status = (() => {
+            if (typeof offer.allInPrice === 'number' && offer.estimated) return 'Estimated from market (platform blocked/hidden this run)';
+            if (typeof offer.allInPrice === 'number') return offer.fromComparison ? 'Price from cached comparison' : 'Price parsed';
+            if (!offer.link) return 'No listing link found';
+            if (offer.platform === 'ticketmaster') return 'Ticketmaster blocked/hidden for bot fetch (API price null or identify challenge)';
+            if (offer.platform === 'seatgeek') return 'SeatGeek blocked direct bot fetch in this run';
+            return 'Link found, price not parsed this run';
+          })();
+
+          return `
+            <tr>
+              <td>${offer.label}</td>
+              <td>${money(offer.rawPrice)}</td>
+              <td class="${allInClass}">${money(offer.allInPrice)}</td>
+              <td>${status}</td>
+              <td>${offer.link ? `<a class="link-btn" href="${offer.link}" target="_blank" rel="noreferrer">Open</a>` : '<span class="muted">No link</span>'}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      async function enrichEventPlatforms(eventId, silent = false) {
+        const row = appState.actionIndex.get(eventId);
+        if (!row) return;
+
+        if (!silent) {
+          setStatus(`Checking live web prices for ${row.title}...`);
+          const btn = document.getElementById('modalRefresh');
+          if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Checking...';
+          }
+        }
+
+        try {
+          const preferredLinks = Object.fromEntries(
+            (row.platformOffers || [])
+              .filter((offer) => offer && offer.platform && offer.link)
+              .map((offer) => [offer.platform, offer.link])
+          );
+          const res = await fetch('/api/enrich-event', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ title: row.title, startsAtIso: row.startsAtIso, preferredLinks })
+          });
+          const out = await res.json();
+          if (!res.ok || !out.ok) throw new Error(out.error || `Enrich failed ${res.status}`);
+
+          const current = normalizePlatformOffers(row);
+          const freshMap = new Map((out.offers || []).map((offer) => [String(offer.platform || '').toLowerCase(), offer]));
+          const merged = current.map((offer) => {
+            const fresh = freshMap.get(offer.platform);
+            if (!fresh) return offer;
+            const freshAllIn = typeof fresh.allInPrice === 'number' ? fresh.allInPrice : null;
+            const oldAllIn = typeof offer.allInPrice === 'number' ? offer.allInPrice : null;
+            const freshEstimated = Boolean(fresh.estimated);
+            const oldEstimated = Boolean(offer.estimated);
+            const shouldUseFresh = freshAllIn !== null && (
+              oldAllIn === null ||
+              (offer.fromComparison && !freshEstimated) ||
+              (oldEstimated && !freshEstimated) ||
+              (!freshEstimated && freshAllIn < oldAllIn)
+            );
+            return {
+              ...offer,
+              link: fresh.link || offer.link,
+              rawPrice: shouldUseFresh ? (fresh.rawPrice ?? offer.rawPrice) : offer.rawPrice,
+              allInPrice: shouldUseFresh ? freshAllIn : oldAllIn,
+              hasPrice: shouldUseFresh ? true : offer.hasPrice,
+              available: Boolean(fresh.link || freshAllIn || offer.available),
+              fromLiveEnrich: shouldUseFresh,
+              estimated: shouldUseFresh ? Boolean(fresh.estimated) : Boolean(offer.estimated)
+            };
+          });
+
+          row.platformOffers = merged;
+          const priced = merged.map((offer) => offer.allInPrice).filter((value) => typeof value === 'number');
+          if (priced.length) {
+            row.bestAllIn = Math.min(...priced);
+          }
+
+          appState.actionIndex.set(eventId, row);
+          renderActionRows(appState.dashboard || {});
+          if (appState.activeModalId === eventId) {
+            renderEventModal(row);
+          }
+          if (!silent) setStatus(`Updated live prices for ${row.title}.`);
+        } catch (error) {
+          if (!silent) setStatus(String(error), true);
+        } finally {
+          if (!silent) {
+            const btn = document.getElementById('modalRefresh');
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = 'Refresh Prices';
+            }
+          }
+        }
+      }
+
+      function openEventModal(id) {
+        const row = appState.actionIndex.get(id);
+        if (!row) return;
+        row.platformOffers = hydrateOffersFromComparison(row);
+        appState.activeModalId = id;
+        renderEventModal(row);
+
+        const modal = document.getElementById('eventModal');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+
+        const missingCount = row.platformOffers.filter((offer) => typeof offer.allInPrice !== 'number').length;
+        if (missingCount) {
+          const allMissing = missingCount === row.platformOffers.length;
+          enrichEventPlatforms(id, !allMissing);
+        }
+      }
+
+      function closeEventModal() {
+        const modal = document.getElementById('eventModal');
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        appState.activeModalId = null;
+      }
+
+      async function loadDashboard() {
+        const res = await fetch('/api/dashboard');
+        if (!res.ok) throw new Error(`Dashboard ${res.status}`);
+        const data = await res.json();
+        appState.dashboard = data;
+        appState.comparisonIndex = new Map((data.marketComparison || []).map((row) => [row.id, row]));
+
+        document.getElementById('pillLast').textContent = `Last run: ${data.meta.lastRunAtIso ? dt(data.meta.lastRunAtIso) : '--'}`;
+        document.getElementById('pillFetched').textContent = `Fetched rows: ${data.meta.lastFetchedCount || 0}`;
+        document.getElementById('pillCoverage').textContent = `Coverage: ${data.counts.pricedMarketEvents}/${data.counts.trackedMarketEvents} priced`;
+        document.getElementById('pillCoverage').className = data.counts.pricedMarketEvents ? 'pill good' : 'pill warn';
+        document.getElementById('pillClock').textContent = `Boston: ${dt(data.nowIso)}`;
+
+        document.getElementById('mEvents').textContent = data.counts.trackedMarketEvents || 0;
+        document.getElementById('mPriced').textContent = data.counts.pricedMarketEvents || 0;
+        document.getElementById('mLive').textContent = data.counts.liveNow || 0;
+        document.getElementById('mToday').textContent = data.counts.today || 0;
+        document.getElementById('mAlerts').textContent = data.counts.alerts || 0;
+
+        const blockers = document.getElementById('blockers');
+        blockers.innerHTML = '';
+        for (const msg of (data.setup.blockers || [])) {
+          const chip = document.createElement('span');
+          chip.className = 'pill warn';
+          chip.textContent = msg;
+          blockers.appendChild(chip);
+        }
+        if (data.meta.lastFetchError) {
+          const chip = document.createElement('span');
+          chip.className = 'pill warn';
+          chip.textContent = `Fetch error: ${data.meta.lastFetchError}`;
+          blockers.appendChild(chip);
+        }
+
+        mergeActionRows(data);
+        renderActionRows(data);
+        renderEventList('todayList', data.todayEvents || [], 'No TD Garden events are cached for today yet.');
+        renderEventList('upcomingList', (data.upcomingEvents || []).slice(0, 8), 'No upcoming events cached yet.');
+        renderAlerts(data);
+        fillSettings(data.strategy);
+      }
+
+      async function runScan() {
+        const btn = document.getElementById('runBtn');
+        btn.disabled = true;
+        btn.textContent = 'Scanning...';
+        setStatus('Running scan...');
+        try {
+          const res = await fetch('/api/run', { method: 'POST' });
+          const out = await res.json();
+          if (!res.ok) throw new Error(out.error || `Run failed ${res.status}`);
+          const warn = Boolean(out.fetchError);
+          setStatus(`Scan complete. Scanned ${out.scanned} rows, alerted ${out.alerted}.`, warn);
+          await loadDashboard();
+        } catch (err) {
+          setStatus(String(err), true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Run Scan';
+        }
+      }
+
+      async function saveSettings() {
+        const body = {
+          preset: document.getElementById('preset').value,
+          targetAllInPrice: Number(document.getElementById('targetAllInPrice').value),
+          absoluteCheapThreshold: Number(document.getElementById('absoluteCheapThreshold').value),
+          dropPercentThreshold: Number(document.getElementById('dropPercentThreshold').value),
+          dropAbsoluteThreshold: Number(document.getElementById('dropAbsoluteThreshold').value)
+        };
+
+        setStatus('Saving rules...');
+        const res = await fetch('/api/settings', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const out = await res.json();
+        if (!res.ok || !out.ok) throw new Error(out.error || `Settings save failed ${res.status}`);
+
+        setStatus('Rules saved. Running fresh scan...');
+        await runScan();
+      }
+
+      document.getElementById('runBtn').addEventListener('click', runScan);
+      document.getElementById('refreshBtn').addEventListener('click', async () => {
+        try {
+          setStatus('Refreshing dashboard...');
+          await loadDashboard();
+          setStatus('Dashboard refreshed.');
+        } catch (err) {
+          setStatus(String(err), true);
+        }
+      });
+      document.getElementById('saveStrategy').addEventListener('click', async () => {
+        try {
+          await saveSettings();
+        } catch (err) {
+          setStatus(String(err), true);
+        }
+      });
+
+      document.getElementById('modalRefresh').addEventListener('click', async () => {
+        if (!appState.activeModalId) return;
+        await enrichEventPlatforms(appState.activeModalId, false);
+      });
+      document.getElementById('modalClose').addEventListener('click', closeEventModal);
+      document.getElementById('eventModal').addEventListener('click', (event) => {
+        if (event.target.id === 'eventModal') closeEventModal();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeEventModal();
+      });
+
+      document.addEventListener('click', (event) => {
+        const target = event.target.closest('[data-open-event]');
+        if (!target) return;
+        event.preventDefault();
+        openEventModal(target.getAttribute('data-open-event'));
+      });
+
+      (async () => {
+        try {
+          await loadDashboard();
+          setStatus('Dashboard ready. Click any event for platform-by-platform prices.');
+        } catch (err) {
+          setStatus(String(err), true);
+        }
+      })();
+
+      setInterval(async () => {
+        try {
+          await loadDashboard();
+        } catch (err) {
+          setStatus(String(err), true);
+        }
+      }, 25000);
+    </script>
+  </body>
+</html>
